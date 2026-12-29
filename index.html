@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Новогодний комплимент 2027 — Скиллфолио × АНКИИ</title>
+  <meta name="description" content="Персональный новогодний комплимент от команды и основателей Скиллфолио и АНКИИ. Выберите свой подарок на 2027 год." />
+  <meta property="og:title" content="Новогодний комплимент 2027 — Скиллфолио" />
+  <meta property="og:description" content="Вместо дежурных тостов — выбирайте свой подарок на 2027 год." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#133C35" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23133C35'/%3E%3Cpath d='M46 15.5H27.5C18.3873 15.5 11 22.8873 11 32C11 41.1127 18.3873 48.5 27.5 48.5H33.5' stroke='%23F6F2EA' stroke-width='10.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='47.5' cy='48.5' r='6.5' fill='%23DF6F45'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       SKILLFOLIO BRAND TOKENS 2026 — «Живая монограмма С.»
+       ========================================================================== */
+    :root {
+      --sf-forest: #133C35;
+      --sf-forest-deep: #0C2924;
+      --sf-forest-soft: #1B4F46;
+      --sf-paper: #F6F2EA;
+      --sf-paper-pure: #FBF9F5;
+      --sf-terracotta: #C85A32;
+      --sf-terracotta-bright: #DF6F45;
+      --sf-sage: #4D7C72;
+      --sf-sage-dark: #1F5249;
+      --sf-ink: #16201D;
+      --sf-muted: #5C6B66;
+      --sf-border: #E4DDD0;
+      --sf-border-dark: rgba(246, 242, 234, 0.16);
+
+      --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --shadow-card: 0 18px 48px rgba(12, 41, 36, 0.10);
+      --shadow-deep: 0 28px 80px rgba(8, 26, 23, 0.42);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--sf-forest);
+      color: var(--sf-ink);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    /* Paper grain overlay (subtle tactile depth) */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Confetti canvas */
+    #sparkCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    /* ==========================================================================
+       STAGE 1: TACTILE ENVELOPE SCREEN (FOREST PINE)
+       ========================================================================== */
+    .envelope-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(900px 600px at 18% 12%, rgba(77, 124, 114, 0.22), transparent 60%),
+        radial-gradient(700px 500px at 85% 88%, rgba(200, 90, 50, 0.14), transparent 58%),
+        var(--sf-forest);
+      color: var(--sf-paper);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out), visibility 0.7s;
+    }
+
+    .envelope-stage.is-opened {
+      opacity: 0;
+      transform: translateY(-24px) scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--sf-border-dark);
+      border-radius: var(--radius-lg);
+      padding: 44px 36px 40px;
+      text-align: center;
+      box-shadow: var(--shadow-deep);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .envelope-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: calc(var(--radius-lg) - 10px);
+      border: 1px dashed rgba(246, 242, 234, 0.14);
+      pointer-events: none;
+    }
+
+    .envelope-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      opacity: 0.94;
+    }
+
+    .envelope-logo svg {
+      height: 30px;
+      width: auto;
+    }
+
+    .envelope-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(246, 242, 234, 0.72);
+      margin-bottom: 18px;
+    }
+
+    .envelope-kicker .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sf-terracotta-bright);
+    }
+
+    .envelope-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 5vw, 34px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--sf-paper);
+      margin-bottom: 14px;
+    }
+
+    .envelope-sub {
+      font-size: 15px;
+      color: rgba(246, 242, 234, 0.76);
+      max-width: 360px;
+      margin: 0 auto 32px;
+    }
+
+    .seal-btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--sf-terracotta);
+      color: var(--sf-paper);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      padding: 16px 32px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(200, 90, 50, 0.36);
+      transition: transform 0.25s var(--ease-out), background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .seal-btn:hover {
+      background: var(--sf-terracotta-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(223, 111, 69, 0.44);
+    }
+
+    .seal-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .seal-btn svg {
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .seal-btn:hover svg {
+      transform: translateX(3px);
+    }
+
+    .envelope-year {
+      margin-top: 26px;
+      font-size: 12px;
+      color: rgba(246, 242, 234, 0.46);
+      letter-spacing: 0.08em;
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT (WARM PAPER)
+       ========================================================================== */
+    .page {
+      min-height: 100dvh;
+      background:
+        radial-gradient(1000px 520px at 85% -6%, rgba(77, 124, 114, 0.08), transparent 60%),
+        radial-gradient(760px 440px at 8% 18%, rgba(200, 90, 50, 0.06), transparent 60%),
+        var(--sf-paper);
+      padding: 28px 20px 72px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+    }
+
+    .page.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--sf-border);
+    }
+
+    .brand-logo svg {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+
+    .year-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--sf-paper-pure);
+      border: 1px solid var(--sf-border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sf-forest);
+      white-space: nowrap;
+    }
+
+    .year-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sf-terracotta);
+    }
+
+    /* Letter hero */
+    .letter {
+      max-width: 740px;
+      margin-bottom: 44px;
+    }
+
+    .letter-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sf-terracotta);
+      margin-bottom: 14px;
+    }
+
+    .letter h1 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.8vw, 46px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.028em;
+      color: var(--sf-forest);
+      margin-bottom: 22px;
+    }
+
+    .letter-body {
+      font-size: clamp(16px, 2vw, 18px);
+      line-height: 1.65;
+      color: var(--sf-ink);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .letter-body p strong {
+      color: var(--sf-forest);
+      font-weight: 600;
+    }
+
+    .letter-sign {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--sf-border);
+      font-size: 14px;
+      color: var(--sf-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .letter-sign b {
+      color: var(--sf-forest);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       STAGE 2: GIFT CHOOSER (2 EQUIVALENT PREMIUM CARDS)
+       ========================================================================== */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(21px, 3vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--sf-forest);
+    }
+
+    .section-head span {
+      font-size: 14px;
+      color: var(--sf-muted);
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .gift-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--sf-paper-pure);
+      border: 1.5px solid var(--sf-border);
+      border-radius: var(--radius-lg);
+      padding: 32px 30px 28px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .gift-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--sf-forest);
+      box-shadow: 0 24px 56px rgba(19, 60, 53, 0.14);
+    }
+
+    .gift-card--dark {
+      background:
+        radial-gradient(420px 260px at 95% 0%, rgba(223, 111, 69, 0.16), transparent 62%),
+        var(--sf-forest);
+      border-color: var(--sf-forest);
+      color: var(--sf-paper);
+    }
+
+    .gift-card--dark:hover {
+      border-color: var(--sf-terracotta-bright);
+    }
+
+    .gift-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .gift-card--light .gift-badge {
+      background: rgba(77, 124, 114, 0.12);
+      color: var(--sf-forest);
+    }
+
+    .gift-card--dark .gift-badge {
+      background: rgba(246, 242, 234, 0.12);
+      color: var(--sf-paper);
+    }
+
+    .gift-value {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 10px;
+    }
+
+    .gift-card--light .gift-value {
+      color: var(--sf-forest);
+    }
+
+    .gift-card--dark .gift-value {
+      color: var(--sf-paper);
+    }
+
+    .gift-value em {
+      font-style: normal;
+      color: var(--sf-terracotta);
+    }
+
+    .gift-card--dark .gift-value em {
+      color: var(--sf-terracotta-bright);
+    }
+
+    .gift-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .gift-desc {
+      font-size: 15px;
+      line-height: 1.58;
+      margin-bottom: 20px;
+    }
+
+    .gift-card--light .gift-desc {
+      color: var(--sf-muted);
+    }
+
+    .gift-card--dark .gift-desc {
+      color: rgba(246, 242, 234, 0.78);
+    }
+
+    .gift-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+
+    .gift-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .gift-points .check {
+      flex-shrink: 0;
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gift-card--light .check {
+      background: rgba(19, 60, 53, 0.1);
+      color: var(--sf-forest);
+    }
+
+    .gift-card--dark .check {
+      background: rgba(223, 111, 69, 0.22);
+      color: var(--sf-terracotta-bright);
+    }
+
+    .gift-cta {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 22px;
+      border-radius: 14px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      transition: transform 0.2s var(--ease-out), background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gift-card--dark .gift-cta {
+      background: var(--sf-terracotta);
+      color: var(--sf-paper);
+      box-shadow: 0 10px 24px rgba(200, 90, 50, 0.3);
+    }
+
+    .gift-card--dark .gift-cta:hover {
+      background: var(--sf-terracotta-bright);
+      transform: translateY(-1px);
+    }
+
+    .gift-card--light .gift-cta {
+      background: var(--sf-forest);
+      color: var(--sf-paper);
+      box-shadow: 0 10px 24px rgba(19, 60, 53, 0.18);
+    }
+
+    .gift-card--light .gift-cta:hover {
+      background: var(--sf-forest-soft);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       STAGE 3: REVEALED DIGITAL CERTIFICATE
+       ========================================================================== */
+    .cert-section {
+      display: none;
+      animation: fadeUp 0.55s var(--ease-out) both;
+    }
+
+    .cert-section.is-active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .back-link {
+      appearance: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--sf-muted);
+      margin-bottom: 18px;
+      padding: 6px 0;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--sf-forest);
+    }
+
+    .certificate {
+      position: relative;
+      background:
+        radial-gradient(620px 360px at 96% 8%, rgba(223, 111, 69, 0.22), transparent 60%),
+        radial-gradient(480px 320px at 4% 96%, rgba(77, 124, 114, 0.28), transparent 60%),
+        var(--sf-forest);
+      color: var(--sf-paper);
+      border-radius: var(--radius-lg);
+      padding: 38px 36px 34px;
+      box-shadow: var(--shadow-deep);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .certificate::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: calc(var(--radius-lg) - 10px);
+      border: 1px solid rgba(246, 242, 234, 0.16);
+      pointer-events: none;
+    }
+
+    .cert-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cert-top svg {
+      height: 28px;
+      width: auto;
+    }
+
+    .cert-serial {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: rgba(246, 242, 234, 0.72);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(246, 242, 234, 0.08);
+      border: 1px solid rgba(246, 242, 234, 0.14);
+    }
+
+    .cert-body {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cert-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sf-terracotta-bright);
+      margin-bottom: 10px;
+    }
+
+    .cert-recipient {
+      font-size: 16px;
+      color: rgba(246, 242, 234, 0.78);
+      margin-bottom: 8px;
+    }
+
+    .cert-recipient strong {
+      color: var(--sf-paper);
+      font-weight: 600;
+    }
+
+    .cert-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4.4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.14;
+      color: var(--sf-paper);
+      margin-bottom: 14px;
+    }
+
+    .cert-subtitle {
+      font-size: 15px;
+      color: rgba(246, 242, 234, 0.8);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    /* Promo code box */
+    .promo-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: rgba(12, 41, 36, 0.56);
+      border: 1px solid rgba(246, 242, 234, 0.2);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .promo-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .promo-meta small {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(246, 242, 234, 0.6);
+    }
+
+    .promo-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--sf-paper);
+    }
+
+    .copy-btn {
+      appearance: none;
+      border: 1px solid rgba(246, 242, 234, 0.26);
+      background: rgba(246, 242, 234, 0.1);
+      color: var(--sf-paper);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(246, 242, 234, 0.18);
+      border-color: rgba(246, 242, 234, 0.45);
+    }
+
+    .copy-btn.is-copied {
+      background: var(--sf-sage);
+      border-color: var(--sf-sage);
+    }
+
+    .cert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 26px;
+      border-radius: 14px;
+      background: var(--sf-terracotta);
+      color: var(--sf-paper);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(200, 90, 50, 0.36);
+      transition: transform 0.2s var(--ease-out), background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--sf-terracotta-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 15px 22px;
+      border-radius: 14px;
+      background: rgba(246, 242, 234, 0.1);
+      border: 1px solid rgba(246, 242, 234, 0.24);
+      color: var(--sf-paper);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(246, 242, 234, 0.18);
+      border-color: rgba(246, 242, 234, 0.42);
+    }
+
+    .cert-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(246, 242, 234, 0.14);
+      font-size: 13px;
+      color: rgba(246, 242, 234, 0.68);
+    }
+
+    /* How to use card */
+    .howto-card {
+      background: var(--sf-paper-pure);
+      border: 1px solid var(--sf-border);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+    }
+
+    .howto-card h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--sf-forest);
+      margin-bottom: 12px;
+    }
+
+    .howto-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      list-style: none;
+    }
+
+    .howto-steps li {
+      font-size: 14px;
+      color: var(--sf-muted);
+      line-height: 1.5;
+    }
+
+    .howto-steps .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(19, 60, 53, 0.09);
+      color: var(--sf-forest);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .howto-steps strong {
+      display: block;
+      color: var(--sf-ink);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--sf-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--sf-muted);
+    }
+
+    .footer a {
+      color: var(--sf-forest);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .gifts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .howto-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .envelope-card {
+        padding: 36px 24px 32px;
+      }
+
+      .certificate {
+        padding: 28px 22px 24px;
+      }
+
+      .gift-card {
+        padding: 26px 22px 24px;
+      }
+
+      .cert-actions {
+        flex-direction: column;
+      }
+
+      .btn-primary, .btn-secondary {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="sparkCanvas" aria-hidden="true"></canvas>
+
+  <!-- ======================================================================
+       STAGE 1: DIGITAL ENVELOPE
+       ====================================================================== -->
+  <section class="envelope-stage" id="envelopeStage" aria-label="Новогодний конверт">
+    <div class="envelope-card">
+      <div class="envelope-logo" aria-label="Скиллфолио">
+        <!-- Official Skillfolio 2026 Dark-BG Logo SVG -->
+        <svg viewBox="0 0 464 102" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(16.00,14.00) scale(1.12500)">
+            <path d="M46 15.5H27.5C18.3873 15.5 11 22.8873 11 32C11 41.1127 18.3873 48.5 27.5 48.5H33.5" stroke="#F6F2EA" stroke-width="10.5" stroke-linecap="round"/>
+            <circle cx="47.5" cy="48.5" r="6.5" fill="#DF6F45"/>
+          </g>
+          <g>
+            <path d="M758 -30Q542 -30 385.5 64.0Q229 158 144.5 327.0Q60 496 60 720Q60 944 144.5 1113.0Q229 1282 385.5 1376.0Q542 1470 758 1470Q1006 1470 1174.5 1347.0Q1343 1224 1412 1014L1138 938Q1098 1069 1003.0 1141.5Q908 1214 758 1214Q621 1214 529.5 1153.0Q438 1092 392.0 981.0Q346 870 346 720Q346 570 392.0 459.0Q438 348 529.5 287.0Q621 226 758 226Q908 226 1003.0 299.0Q1098 372 1138 502L1412 426Q1343 216 1174.5 93.0Q1006 -30 758 -30Z" fill="#F6F2EA" transform="translate(104.32,70.16) scale(0.028000,-0.028000)"/>
+            <path d="M138 0 140 1080H416V560L782 1080H1118L728 540L1144 0H790L416 520V0Z" fill="#F6F2EA" transform="translate(144.70,70.16) scale(0.028000,-0.028000)"/>
+            <path d="M1102 1080V0H842V660L354 0H138V1080H398V442L888 1080Z" fill="#F6F2EA" transform="translate(174.21,70.16) scale(0.028000,-0.028000)"/>
+            <path d="M40 0V226Q99 215 131.0 227.5Q163 240 179.5 277.5Q196 315 208 380Q224 466 236.5 581.0Q249 696 258.0 824.5Q267 953 274 1080H1090V0H818V826H512Q508 774 501.5 702.0Q495 630 487.5 552.5Q480 475 471.0 404.5Q462 334 452 284Q428 157 381.0 84.0Q334 11 252.0 -9.5Q170 -30 40 0Z" fill="#F6F2EA" transform="translate(207.58,70.16) scale(0.028000,-0.028000)"/>
+            <path d="M40 0V226Q99 215 131.0 227.5Q163 240 179.5 277.5Q196 315 208 380Q224 466 236.5 581.0Q249 696 258.0 824.5Q267 953 274 1080H1090V0H818V826H512Q508 774 501.5 702.0Q495 630 487.5 552.5Q480 475 471.0 404.5Q462 334 452 284Q428 157 381.0 84.0Q334 11 252.0 -9.5Q170 -30 40 0Z" fill="#F6F2EA" transform="translate(240.62,70.16) scale(0.028000,-0.028000)"/>
+            <path d="M644 -450V-18Q486 -43 358.0 15.5Q230 74 155.0 207.0Q80 340 80 540Q80 740 155.0 873.5Q230 1007 358.0 1065.0Q486 1123 644 1098V1420H884V1098Q1042 1123 1170.0 1065.0Q1298 1007 1373.0 873.5Q1448 740 1448 540Q1448 340 1373.0 207.0Q1298 74 1170.0 15.5Q1042 -43 884 -18V-450ZM644 224V854Q563 868 507.5 849.5Q452 831 419.0 787.5Q386 744 371.0 680.5Q356 617 356 540Q356 463 372.0 399.5Q388 336 422.5 292.0Q457 248 512.0 229.5Q567 211 644 224ZM884 224Q961 211 1016.0 229.0Q1071 247 1105.5 290.0Q1140 333 1156.0 397.0Q1172 461 1172 540Q1172 620 1157.0 683.5Q1142 747 1109.0 790.0Q1076 833 1020.5 850.5Q965 868 884 854Z" fill="#F6F2EA" transform="translate(273.66,70.16) scale(0.028000,-0.028000)"/>
+            <path d="M626 -30Q463 -30 340.0 43.0Q217 116 148.5 244.5Q80 373 80 540Q80 709 150.0 837.5Q220 966 343.0 1038.0Q466 1110 626 1110Q789 1110 912.5 1037.0Q1036 964 1105.0 835.5Q1174 707 1174 540Q1174 372 1104.5 243.5Q1035 115 911.5 42.5Q788 -30 626 -30ZM626 224Q757 224 821.5 312.5Q886 401 886 540Q886 684 820.5 770.0Q755 856 626 856Q537 856 480.0 816.0Q423 776 395.5 705.0Q368 634 368 540Q368 395 433.5 309.5Q499 224 626 224Z" fill="#F6F2EA" transform="translate(315.05,70.16) scale(0.028000,-0.028000)"/>
+            <path d="M40 0V226Q99 215 131.0 227.5Q163 240 179.5 277.5Q196 315 208 380Q224 466 236.5 581.0Q249 696 258.0 824.5Q267 953 274 1080H1090V0H818V826H512Q508 774 501.5 702.0Q495 630 487.5 552.5Q480 475 471.0 404.5Q462 334 452 284Q428 157 381.0 84.0Q334 11 252.0 -9.5Q170 -30 40 0Z" fill="#F6F2EA" transform="translate(348.76,70.16) scale(0.028000,-0.028000)"/>
+            <path d="M1102 1080V0H842V660L354 0H138V1080H398V442L888 1080Z" fill="#F6F2EA" transform="translate(381.80,70.16) scale(0.028000,-0.028000)"/>
+            <path d="M626 -30Q463 -30 340.0 43.0Q217 116 148.5 244.5Q80 373 80 540Q80 709 150.0 837.5Q220 966 343.0 1038.0Q466 1110 626 1110Q789 1110 912.5 1037.0Q1036 964 1105.0 835.5Q1174 707 1174 540Q1174 372 1104.5 243.5Q1035 115 911.5 42.5Q788 -30 626 -30ZM626 224Q757 224 821.5 312.5Q886 401 886 540Q886 684 820.5 770.0Q755 856 626 856Q537 856 480.0 816.0Q423 776 395.5 705.0Q368 634 368 540Q368 395 433.5 309.5Q499 224 626 224Z" fill="#F6F2EA" transform="translate(415.18,70.16) scale(0.028000,-0.028000)"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="envelope-kicker">
+        <span class="dot"></span>
+        <span>Праздничный комплимент</span>
+      </div>
+
+      <h1 class="envelope-title" id="envGreeting">Для вас — подарок на 2027 год</h1>
+      <p class="envelope-sub">Без длинных тостов и дежурных открыток. Внутри — выбор подарка от команды и основателей Скиллфолио и АНКИИ.</p>
+
+      <button class="seal-btn" id="openEnvelopeBtn" type="button">
+        <span>Открыть комплимент</span>
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4.5 10H15.5M15.5 10L10.75 5.25M15.5 10L10.75 14.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="envelope-year">2027 · СКИЛЛФОЛИО × АНКИИ</div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MAIN PAGE
+       ====================================================================== -->
+  <main class="page" id="mainPage">
+    <div class="container">
+      <header class="topbar">
+        <div class="brand-logo" aria-label="Скиллфолио">
+          <!-- Official Skillfolio 2026 Light-BG Logo SVG -->
+          <svg viewBox="0 0 464 102" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(16.00,14.00) scale(1.12500)">
+              <path d="M46 15.5H27.5C18.3873 15.5 11 22.8873 11 32C11 41.1127 18.3873 48.5 27.5 48.5H33.5" stroke="#133C35" stroke-width="10.5" stroke-linecap="round"/>
+              <circle cx="47.5" cy="48.5" r="6.5" fill="#C85A32"/>
+            </g>
+            <g>
+              <path d="M758 -30Q542 -30 385.5 64.0Q229 158 144.5 327.0Q60 496 60 720Q60 944 144.5 1113.0Q229 1282 385.5 1376.0Q542 1470 758 1470Q1006 1470 1174.5 1347.0Q1343 1224 1412 1014L1138 938Q1098 1069 1003.0 1141.5Q908 1214 758 1214Q621 1214 529.5 1153.0Q438 1092 392.0 981.0Q346 870 346 720Q346 570 392.0 459.0Q438 348 529.5 287.0Q621 226 758 226Q908 226 1003.0 299.0Q1098 372 1138 502L1412 426Q1343 216 1174.5 93.0Q1006 -30 758 -30Z" fill="#133C35" transform="translate(104.32,70.16) scale(0.028000,-0.028000)"/>
+              <path d="M138 0 140 1080H416V560L782 1080H1118L728 540L1144 0H790L416 520V0Z" fill="#133C35" transform="translate(144.70,70.16) scale(0.028000,-0.028000)"/>
+              <path d="M1102 1080V0H842V660L354 0H138V1080H398V442L888 1080Z" fill="#133C35" transform="translate(174.21,70.16) scale(0.028000,-0.028000)"/>
+              <path d="M40 0V226Q99 215 131.0 227.5Q163 240 179.5 277.5Q196 315 208 380Q224 466 236.5 581.0Q249 696 258.0 824.5Q267 953 274 1080H1090V0H818V826H512Q508 774 501.5 702.0Q495 630 487.5 552.5Q480 475 471.0 404.5Q462 334 452 284Q428 157 381.0 84.0Q334 11 252.0 -9.5Q170 -30 40 0Z" fill="#133C35" transform="translate(207.58,70.16) scale(0.028000,-0.028000)"/>
+              <path d="M40 0V226Q99 215 131.0 227.5Q163 240 179.5 277.5Q196 315 208 380Q224 466 236.5 581.0Q249 696 258.0 824.5Q267 953 274 1080H1090V0H818V826H512Q508 774 501.5 702.0Q495 630 487.5 552.5Q480 475 471.0 404.5Q462 334 452 284Q428 157 381.0 84.0Q334 11 252.0 -9.5Q170 -30 40 0Z" fill="#133C35" transform="translate(240.62,70.16) scale(0.028000,-0.028000)"/>
+              <path d="M644 -450V-18Q486 -43 358.0 15.5Q230 74 155.0 207.0Q80 340 80 540Q80 740 155.0 873.5Q230 1007 358.0 1065.0Q486 1123 644 1098V1420H884V1098Q1042 1123 1170.0 1065.0Q1298 1007 1373.0 873.5Q1448 740 1448 540Q1448 340 1373.0 207.0Q1298 74 1170.0 15.5Q1042 -43 884 -18V-450ZM644 224V854Q563 868 507.5 849.5Q452 831 419.0 787.5Q386 744 371.0 680.5Q356 617 356 540Q356 463 372.0 399.5Q388 336 422.5 292.0Q457 248 512.0 229.5Q567 211 644 224ZM884 224Q961 211 1016.0 229.0Q1071 247 1105.5 290.0Q1140 333 1156.0 397.0Q1172 461 1172 540Q1172 620 1157.0 683.5Q1142 747 1109.0 790.0Q1076 833 1020.5 850.5Q965 868 884 854Z" fill="#133C35" transform="translate(273.66,70.16) scale(0.028000,-0.028000)"/>
+              <path d="M626 -30Q463 -30 340.0 43.0Q217 116 148.5 244.5Q80 373 80 540Q80 709 150.0 837.5Q220 966 343.0 1038.0Q466 1110 626 1110Q789 1110 912.5 1037.0Q1036 964 1105.0 835.5Q1174 707 1174 540Q1174 372 1104.5 243.5Q1035 115 911.5 42.5Q788 -30 626 -30ZM626 224Q757 224 821.5 312.5Q886 401 886 540Q886 684 820.5 770.0Q755 856 626 856Q537 856 480.0 816.0Q423 776 395.5 705.0Q368 634 368 540Q368 395 433.5 309.5Q499 224 626 224Z" fill="#133C35" transform="translate(315.05,70.16) scale(0.028000,-0.028000)"/>
+              <path d="M40 0V226Q99 215 131.0 227.5Q163 240 179.5 277.5Q196 315 208 380Q224 466 236.5 581.0Q249 696 258.0 824.5Q267 953 274 1080H1090V0H818V826H512Q508 774 501.5 702.0Q495 630 487.5 552.5Q480 475 471.0 404.5Q462 334 452 284Q428 157 381.0 84.0Q334 11 252.0 -9.5Q170 -30 40 0Z" fill="#133C35" transform="translate(348.76,70.16) scale(0.028000,-0.028000)"/>
+              <path d="M1102 1080V0H842V660L354 0H138V1080H398V442L888 1080Z" fill="#133C35" transform="translate(381.80,70.16) scale(0.028000,-0.028000)"/>
+              <path d="M626 -30Q463 -30 340.0 43.0Q217 116 148.5 244.5Q80 373 80 540Q80 709 150.0 837.5Q220 966 343.0 1038.0Q466 1110 626 1110Q789 1110 912.5 1037.0Q1036 964 1105.0 835.5Q1174 707 1174 540Q1174 372 1104.5 243.5Q1035 115 911.5 42.5Q788 -30 626 -30ZM626 224Q757 224 821.5 312.5Q886 401 886 540Q886 684 820.5 770.0Q755 856 626 856Q537 856 480.0 816.0Q423 776 395.5 705.0Q368 634 368 540Q368 395 433.5 309.5Q499 224 626 224Z" fill="#133C35" transform="translate(415.18,70.16) scale(0.028000,-0.028000)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="year-pill">
+          <span class="dot"></span>
+          <span>Комплимент до 31 марта 2027</span>
+        </div>
+      </header>
+
+      <!-- LETTER -->
+      <section class="letter" aria-label="Поздравление">
+        <span class="letter-eyebrow">С наступающим 2027-м</span>
+        <h1 id="pageGreeting">С наступающим Новым годом!</h1>
+        <div class="letter-body">
+          <p>Год выдался таким, что просто пожелать «счастья и здоровья» — это как написать в резюме «стрессоустойчивость и работа в команде»: вроде принято, но уже не работает.</p>
+          <p>Мы в <strong>Скиллфолио</strong> и <strong>АНКИИ</strong> так не умеем. Мы за точность и живой смысл, поэтому вместо длинных тостов сразу переходим к делу: пусть в 2027-м рядом будут люди на своих местах, решения опираются на ясность, а на важные задачи всегда хватает сил.</p>
+        </div>
+        <div class="letter-sign">
+          <span>С теплом, <b>команда и основатели Скиллфолио × АНКИИ</b></span>
+          <span>Подарок можно использовать для себя или передарить</span>
+        </div>
+      </section>
+
+      <!-- GIFT CHOOSER -->
+      <section id="chooserSection" aria-label="Выбор подарка">
+        <div class="section-head">
+          <h2>Выберите свой подарок</h2>
+          <span>Оба варианта действуют до 31 марта 2027</span>
+        </div>
+
+        <div class="gifts-grid">
+          <!-- GIFT 1: ANKII 5000 -->
+          <article class="gift-card gift-card--dark">
+            <div>
+              <div class="gift-badge">АНКИИ · ДПО · УПК</div>
+              <div class="gift-value"><em>5 000 ₽</em></div>
+              <h3 class="gift-name">Сертификат на любой курс АНКИИ</h3>
+              <p class="gift-desc">Повышение квалификации с удостоверением установленного образца (ФИС ФРДО): ИИ в работе, профориентация, карьера и мягкие навыки.</p>
+              <ul class="gift-points">
+                <li>
+                  <span class="check" aria-hidden="true">✓</span>
+                  <span>Действует на все 39 программ каталога АНКИИ</span>
+                </li>
+                <li>
+                  <span class="check" aria-hidden="true">✓</span>
+                  <span>Срок активации — до 31 марта 2027 года</span>
+                </li>
+                <li>
+                  <span class="check" aria-hidden="true">✓</span>
+                  <span>Можно использовать самому или передать коллеге</span>
+                </li>
+              </ul>
+            </div>
+            <button class="gift-cta" type="button" data-gift="ankii">
+              <span>Выбрать 5 000 ₽ на АНКИИ</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L10.75 5.25M15.5 10L10.75 14.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </article>
+
+          <!-- GIFT 2: SKILLFOLIO DIAGNOSTIC -->
+          <article class="gift-card gift-card--light">
+            <div>
+              <div class="gift-badge">Скиллфолио · Диагностика</div>
+              <div class="gift-value">Полный <em>доступ</em></div>
+              <h3 class="gift-name">Профориентация и диагностика Скиллфолио</h3>
+              <p class="gift-desc">Точная карта сильных сторон, компетенций и карьерных или образовательных траекторий — без общих фраз и гаданий.</p>
+              <ul class="gift-points">
+                <li>
+                  <span class="check" aria-hidden="true">✓</span>
+                  <span>Подойдёт для взрослого или для ребёнка-подростка</span>
+                </li>
+                <li>
+                  <span class="check" aria-hidden="true">✓</span>
+                  <span>Срок активации — до 31 марта 2027 года</span>
+                </li>
+                <li>
+                  <span class="check" aria-hidden="true">✓</span>
+                  <span>Можно пройти самому или подарить близкому</span>
+                </li>
+              </ul>
+            </div>
+            <button class="gift-cta" type="button" data-gift="skillfolio">
+              <span>Выбрать диагностику Скиллфолио</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L10.75 5.25M15.5 10L10.75 14.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- REVEALED CERTIFICATE -->
+      <section class="cert-section" id="certSection" aria-label="Ваш сертификат">
+        <button class="back-link" id="backToChoiceBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.5 10H4.5M4.5 10L9.25 5.25M4.5 10L9.25 14.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Посмотреть второй вариант подарка</span>
+        </button>
+
+        <div class="certificate">
+          <div class="cert-top">
+            <svg viewBox="0 0 464 102" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Скиллфолио">
+              <g transform="translate(16.00,14.00) scale(1.12500)">
+                <path d="M46 15.5H27.5C18.3873 15.5 11 22.8873 11 32C11 41.1127 18.3873 48.5 27.5 48.5H33.5" stroke="#F6F2EA" stroke-width="10.5" stroke-linecap="round"/>
+                <circle cx="47.5" cy="48.5" r="6.5" fill="#DF6F45"/>
+              </g>
+              <g>
+                <path d="M758 -30Q542 -30 385.5 64.0Q229 158 144.5 327.0Q60 496 60 720Q60 944 144.5 1113.0Q229 1282 385.5 1376.0Q542 1470 758 1470Q1006 1470 1174.5 1347.0Q1343 1224 1412 1014L1138 938Q1098 1069 1003.0 1141.5Q908 1214 758 1214Q621 1214 529.5 1153.0Q438 1092 392.0 981.0Q346 870 346 720Q346 570 392.0 459.0Q438 348 529.5 287.0Q621 226 758 226Q908 226 1003.0 299.0Q1098 372 1138 502L1412 426Q1343 216 1174.5 93.0Q1006 -30 758 -30Z" fill="#F6F2EA" transform="translate(104.32,70.16) scale(0.028000,-0.028000)"/>
+                <path d="M138 0 140 1080H416V560L782 1080H1118L728 540L1144 0H790L416 520V0Z" fill="#F6F2EA" transform="translate(144.70,70.16) scale(0.028000,-0.028000)"/>
+                <path d="M1102 1080V0H842V660L354 0H138V1080H398V442L888 1080Z" fill="#F6F2EA" transform="translate(174.21,70.16) scale(0.028000,-0.028000)"/>
+                <path d="M40 0V226Q99 215 131.0 227.5Q163 240 179.5 277.5Q196 315 208 380Q224 466 236.5 581.0Q249 696 258.0 824.5Q267 953 274 1080H1090V0H818V826H512Q508 774 501.5 702.0Q495 630 487.5 552.5Q480 475 471.0 404.5Q462 334 452 284Q428 157 381.0 84.0Q334 11 252.0 -9.5Q170 -30 40 0Z" fill="#F6F2EA" transform="translate(207.58,70.16) scale(0.028000,-0.028000)"/>
+                <path d="M40 0V226Q99 215 131.0 227.5Q163 240 179.5 277.5Q196 315 208 380Q224 466 236.5 581.0Q249 696 258.0 824.5Q267 953 274 1080H1090V0H818V826H512Q508 774 501.5 702.0Q495 630 487.5 552.5Q480 475 471.0 404.5Q462 334 452 284Q428 157 381.0 84.0Q334 11 252.0 -9.5Q170 -30 40 0Z" fill="#F6F2EA" transform="translate(240.62,70.16) scale(0.028000,-0.028000)"/>
+                <path d="M644 -450V-18Q486 -43 358.0 15.5Q230 74 155.0 207.0Q80 340 80 540Q80 740 155.0 873.5Q230 1007 358.0 1065.0Q486 1123 644 1098V1420H884V1098Q1042 1123 1170.0 1065.0Q1298 1007 1373.0 873.5Q1448 740 1448 540Q1448 340 1373.0 207.0Q1298 74 1170.0 15.5Q1042 -43 884 -18V-450ZM644 224V854Q563 868 507.5 849.5Q452 831 419.0 787.5Q386 744 371.0 680.5Q356 617 356 540Q356 463 372.0 399.5Q388 336 422.5 292.0Q457 248 512.0 229.5Q567 211 644 224ZM884 224Q961 211 1016.0 229.0Q1071 247 1105.5 290.0Q1140 333 1156.0 397.0Q1172 461 1172 540Q1172 620 1157.0 683.5Q1142 747 1109.0 790.0Q1076 833 1020.5 850.5Q965 868 884 854Z" fill="#F6F2EA" transform="translate(273.66,70.16) scale(0.028000,-0.028000)"/>
+                <path d="M626 -30Q463 -30 340.0 43.0Q217 116 148.5 244.5Q80 373 80 540Q80 709 150.0 837.5Q220 966 343.0 1038.0Q466 1110 626 1110Q789 1110 912.5 1037.0Q1036 964 1105.0 835.5Q1174 707 1174 540Q1174 372 1104.5 243.5Q1035 115 911.5 42.5Q788 -30 626 -30ZM626 224Q757 224 821.5 312.5Q886 401 886 540Q886 684 820.5 770.0Q755 856 626 856Q537 856 480.0 816.0Q423 776 395.5 705.0Q368 634 368 540Q368 395 433.5 309.5Q499 224 626 224Z" fill="#F6F2EA" transform="translate(315.05,70.16) scale(0.028000,-0.028000)"/>
+                <path d="M40 0V226Q99 215 131.0 227.5Q163 240 179.5 277.5Q196 315 208 380Q224 466 236.5 581.0Q249 696 258.0 824.5Q267 953 274 1080H1090V0H818V826H512Q508 774 501.5 702.0Q495 630 487.5 552.5Q480 475 471.0 404.5Q462 334 452 284Q428 157 381.0 84.0Q334 11 252.0 -9.5Q170 -30 40 0Z" fill="#F6F2EA" transform="translate(348.76,70.16) scale(0.028000,-0.028000)"/>
+                <path d="M1102 1080V0H842V660L354 0H138V1080H398V442L888 1080Z" fill="#F6F2EA" transform="translate(381.80,70.16) scale(0.028000,-0.028000)"/>
+                <path d="M626 -30Q463 -30 340.0 43.0Q217 116 148.5 244.5Q80 373 80 540Q80 709 150.0 837.5Q220 966 343.0 1038.0Q466 1110 626 1110Q789 1110 912.5 1037.0Q1036 964 1105.0 835.5Q1174 707 1174 540Q1174 372 1104.5 243.5Q1035 115 911.5 42.5Q788 -30 626 -30ZM626 224Q757 224 821.5 312.5Q886 401 886 540Q886 684 820.5 770.0Q755 856 626 856Q537 856 480.0 816.0Q423 776 395.5 705.0Q368 634 368 540Q368 395 433.5 309.5Q499 224 626 224Z" fill="#F6F2EA" transform="translate(415.18,70.16) scale(0.028000,-0.028000)"/>
+              </g>
+            </svg>
+            <div class="cert-serial" id="certSerial">№ SF-2027-0001</div>
+          </div>
+
+          <div class="cert-body">
+            <div class="cert-label" id="certLabel">Именной новогодний сертификат</div>
+            <div class="cert-recipient" id="certRecipientRow"></div>
+            <h2 class="cert-title" id="certTitle">Сертификат 5 000 ₽ на любой курс АНКИИ</h2>
+            <p class="cert-subtitle" id="certSubtitle"></p>
+
+            <div class="promo-box">
+              <div class="promo-meta">
+                <small>Ваш промокод для активации</small>
+                <div class="promo-code" id="certPromo">NEWYEAR2027</div>
+              </div>
+              <button class="copy-btn" id="copyPromoBtn" type="button">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M13 7V5C13 3.89543 12.1046 3 11 3H5C3.89543 3 3 3.89543 3 5V11C3 12.1046 3.89543 13 5 13H7" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+                <span id="copyBtnText">Скопировать код</span>
+              </button>
+            </div>
+
+            <div class="cert-actions">
+              <a class="btn-primary" id="certActionLink" href="https://ankii.ru/programs" target="_blank" rel="noopener">
+                <span id="certActionText">Перейти к выбору курса</span>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <button class="btn-secondary" id="downloadPngBtn" type="button">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 3.5V13M10 13L6.25 9.25M10 13L13.75 9.25M3.5 15.5H16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Сохранить сертификат (PNG)</span>
+              </button>
+            </div>
+
+            <div class="cert-foot">
+              <span id="certValidText">Действует до 31 марта 2027 года</span>
+              <span>Можно использовать для себя или передарить</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="howto-card">
+          <h3>Как активировать подарок</h3>
+          <ol class="howto-steps" id="howtoSteps"></ol>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Скиллфолио × ООО «АНКИИ» (Лицензия № 10145) · 2027</span>
+        <span>Вопросы по активации: <a href="mailto:support@skillfolio.ru">support@skillfolio.ru</a></span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       НАСТРОЙКИ ПОДАРКОВ И ПРОМОКОДОВ (меняются за 5 секунд в одном месте)
+       ========================================================================== */
+    const CONFIG = {
+      validUntil: '31 марта 2027',
+      gifts: {
+        ankii: {
+          label: 'Именной сертификат АНКИИ · 2027',
+          title: 'Сертификат 5 000 ₽ на любой курс АНКИИ',
+          shortTitle: '5 000 ₽ на любой курс АНКИИ',
+          subtitle: 'Повышение квалификации с удостоверением УПК (ФИС ФРДО): ИИ в работе, профориентация, карьера и мягкие навыки.',
+          promo: 'ANKII2027',
+          actionUrl: 'https://ankii.ru/programs',
+          actionText: 'Выбрать программу АНКИИ',
+          steps: [
+            { title: 'Скопируйте промокод', desc: 'Нажмите кнопку выше или сохраните сертификат картинкой.' },
+            { title: 'Выберите программу', desc: 'Перейдите в каталог из 39 программ на ankii.ru/programs.' },
+            { title: 'Примените при оплате', desc: 'Введите код в поле промокода — 5 000 ₽ спишутся сразу.' }
+          ]
+        },
+        skillfolio: {
+          label: 'Именной доступ Скиллфолио · 2027',
+          title: 'Полный доступ к диагностике Скиллфолио',
+          shortTitle: 'Диагностика Скиллфолио',
+          subtitle: 'Профориентация, карта компетенций и персональный отчёт по сильным сторонам — для себя, ребёнка-подростка или близкого.',
+          promo: 'SKILL2027',
+          actionUrl: 'https://skillfolio.ru/consultations#booking',
+          actionText: 'Активировать диагностику',
+          steps: [
+            { title: 'Скопируйте промокод', desc: 'Нажмите кнопку выше или сохраните сертификат на телефон.' },
+            { title: 'Откройте форму записи', desc: 'Перейдите на skillfolio.ru/consultations по кнопке активации.' },
+            { title: 'Укажите код в заявке', desc: 'Впишите SKILL2027 в комментарий — откроем доступ до 31 марта 2027.' }
+          ]
+        }
+      }
+    };
+
+    /* ==========================================================================
+       ПАРСИНГ ПЕРСОНАЛЬНОЙ ССЫЛКИ (?c=<base64url> или ?n=Имя)
+       ========================================================================== */
+    function decodeToken(token) {
+      try {
+        const norm = token.replace(/-/g, '+').replace(/_/g, '/');
+        const pad = norm.length % 4 ? norm + '='.repeat(4 - (norm.length % 4)) : norm;
+        const bin = atob(pad);
+        const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+        const json = new TextDecoder().decode(bytes);
+        return JSON.parse(json);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function stableHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36).toUpperCase().padStart(4, '0').slice(0, 4);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const tokenData = params.get('c') ? decodeToken(params.get('c')) : null;
+
+    const recipient = {
+      name: (tokenData && tokenData.n) || params.get('n') || '',
+      ankiiPromo: (tokenData && tokenData.ap) || CONFIG.gifts.ankii.promo,
+      skillfolioPromo: (tokenData && tokenData.sp) || CONFIG.gifts.skillfolio.promo,
+      serial: (tokenData && tokenData.id) || ('SF-2027-' + stableHash(((tokenData && tokenData.n) || params.get('n') || 'GUEST') + '2027'))
+    };
+
+    /* ==========================================================================
+       ПЕРСОНАЛИЗАЦИЯ ТЕКСТОВ
+       ========================================================================== */
+    const cleanName = recipient.name.trim();
+    if (cleanName) {
+      document.getElementById('envGreeting').textContent = `${cleanName}, для вас — подарок на 2027 год`;
+      document.getElementById('pageGreeting').textContent = `${cleanName}, с наступающим 2027-м!`;
+      document.title = `${cleanName} — Новогодний комплимент 2027 от Скиллфолио`;
+    }
+
+    /* ==========================================================================
+       УПРАВЛЕНИЕ ЭКРАНАМИ
+       ========================================================================== */
+    const envelopeStage = document.getElementById('envelopeStage');
+    const mainPage = document.getElementById('mainPage');
+    const chooserSection = document.getElementById('chooserSection');
+    const certSection = document.getElementById('certSection');
+
+    let currentGiftKey = null;
+
+    function openEnvelope() {
+      envelopeStage.classList.add('is-opened');
+      mainPage.classList.add('is-visible');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('openEnvelopeBtn').addEventListener('click', openEnvelope);
+
+    // Если открыли с ?open=1 (например, для превью), пропускаем конверт
+    if (params.get('open') === '1') {
+      openEnvelope();
+    }
+
+    function selectGift(key, withSparks = true) {
+      const gift = CONFIG.gifts[key];
+      if (!gift) return;
+      currentGiftKey = key;
+
+      const promo = key === 'ankii' ? recipient.ankiiPromo : recipient.skillfolioPromo;
+
+      document.getElementById('certSerial').textContent = `№ ${recipient.serial}`;
+      document.getElementById('certLabel').textContent = gift.label;
+      document.getElementById('certTitle').textContent = gift.title;
+      document.getElementById('certSubtitle').textContent = gift.subtitle;
+      document.getElementById('certPromo').textContent = promo;
+      document.getElementById('certActionLink').href = gift.actionUrl;
+      document.getElementById('certActionText').textContent = gift.actionText;
+      document.getElementById('certValidText').textContent = `Действует до ${CONFIG.validUntil} года`;
+
+      const recipientRow = document.getElementById('certRecipientRow');
+      recipientRow.innerHTML = cleanName
+        ? `Получатель: <strong>${escapeHtml(cleanName)}</strong>`
+        : `Персональный праздничный комплимент`;
+
+      const stepsEl = document.getElementById('howtoSteps');
+      stepsEl.innerHTML = gift.steps.map((s, idx) => `
+        <li>
+          <span class="step-num">${idx + 1}</span>
+          <strong>${escapeHtml(s.title)}</strong>
+          <span>${escapeHtml(s.desc)}</span>
+        </li>
+      `).join('');
+
+      chooserSection.style.display = 'none';
+      certSection.classList.add('is-active');
+      certSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      try {
+        localStorage.setItem('sf_gift_2027_' + recipient.serial, key);
+      } catch (e) {}
+
+      if (withSparks) launchSparks();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    document.querySelectorAll('[data-gift]').forEach(btn => {
+      btn.addEventListener('click', () => selectGift(btn.dataset.gift, true));
+    });
+
+    document.getElementById('backToChoiceBtn').addEventListener('click', () => {
+      certSection.classList.remove('is-active');
+      chooserSection.style.display = 'block';
+      chooserSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    /* ==========================================================================
+       КОПИРОВАНИЕ ПРОМОКОДА В 1 КЛИК
+       ========================================================================== */
+    const copyBtn = document.getElementById('copyPromoBtn');
+    const copyBtnText = document.getElementById('copyBtnText');
+
+    copyBtn.addEventListener('click', async () => {
+      const code = document.getElementById('certPromo').textContent.trim();
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      copyBtn.classList.add('is-copied');
+      copyBtnText.textContent = 'Скопировано ✓';
+      setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        copyBtnText.textContent = 'Скопировать код';
+      }, 2200);
+    });
+
+    /* ==========================================================================
+       ГЕНЕРАЦИЯ ИМЕННОГО СЕРТИФИКАТА PNG (1600×960 RETINA, CANVAS)
+       ========================================================================== */
+    document.getElementById('downloadPngBtn').addEventListener('click', () => {
+      if (!currentGiftKey) return;
+      const gift = CONFIG.gifts[currentGiftKey];
+      const promo = currentGiftKey === 'ankii' ? recipient.ankiiPromo : recipient.skillfolioPromo;
+
+      const W = 1600;
+      const H = 960;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Forest Pine background
+      ctx.fillStyle = '#133C35';
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle warm glow top-right
+      const g1 = ctx.createRadialGradient(W * 0.92, H * 0.1, 20, W * 0.92, H * 0.1, 640);
+      g1.addColorStop(0, 'rgba(223, 111, 69, 0.28)');
+      g1.addColorStop(1, 'rgba(223, 111, 69, 0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle sage glow bottom-left
+      const g2 = ctx.createRadialGradient(W * 0.08, H * 0.92, 20, W * 0.08, H * 0.92, 560);
+      g2.addColorStop(0, 'rgba(77, 124, 114, 0.34)');
+      g2.addColorStop(1, 'rgba(77, 124, 114, 0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, W, H);
+
+      // Inner frame
+      ctx.strokeStyle = 'rgba(246, 242, 234, 0.22)';
+      ctx.lineWidth = 2;
+      roundRect(ctx, 42, 42, W - 84, H - 84, 34);
+      ctx.stroke();
+
+      // Living Monogram C. (drawn accurately)
+      ctx.save();
+      ctx.translate(96, 86);
+      ctx.scale(1.15, 1.15);
+      ctx.beginPath();
+      ctx.moveTo(46, 15.5);
+      ctx.lineTo(27.5, 15.5);
+      ctx.arc(27.5, 32, 16.5, -Math.PI / 2, Math.PI / 2, true);
+      ctx.lineTo(33.5, 48.5);
+      ctx.strokeStyle = '#F6F2EA';
+      ctx.lineWidth = 10.5;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(47.5, 48.5, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#DF6F45';
+      ctx.fill();
+      ctx.restore();
+
+      // Wordmark
+      ctx.fillStyle = '#F6F2EA';
+      ctx.font = '800 36px Manrope, system-ui, sans-serif';
+      ctx.fillText('Скиллфолио × АНКИИ', 180, 134);
+
+      // Serial top-right
+      ctx.fillStyle = 'rgba(246, 242, 234, 0.72)';
+      ctx.font = '600 24px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('№ ' + recipient.serial, W - 96, 130);
+      ctx.textAlign = 'left';
+
+      // Label
+      ctx.fillStyle = '#DF6F45';
+      ctx.font = '700 22px Inter, system-ui, sans-serif';
+      ctx.fillText(gift.label.toUpperCase(), 96, 250);
+
+      // Recipient
+      if (cleanName) {
+        ctx.fillStyle = 'rgba(246, 242, 234, 0.8)';
+        ctx.font = '500 30px Inter, system-ui, sans-serif';
+        ctx.fillText('Получатель: ' + cleanName, 96, 308);
+      }
+
+      // Title
+      ctx.fillStyle = '#F6F2EA';
+      ctx.font = '800 62px Manrope, system-ui, sans-serif';
+      wrapText(ctx, gift.title, 96, cleanName ? 396 : 344, W - 192, 74);
+
+      // Subtitle
+      ctx.fillStyle = 'rgba(246, 242, 234, 0.78)';
+      ctx.font = '400 28px Inter, system-ui, sans-serif';
+      wrapText(ctx, gift.subtitle, 96, cleanName ? 548 : 504, W - 260, 40);
+
+      // Promo box
+      ctx.fillStyle = 'rgba(12, 41, 36, 0.62)';
+      ctx.strokeStyle = 'rgba(246, 242, 234, 0.25)';
+      ctx.lineWidth = 2;
+      roundRect(ctx, 96, 672, 680, 136, 24);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(246, 242, 234, 0.62)';
+      ctx.font = '600 20px Inter, system-ui, sans-serif';
+      ctx.fillText('ПРОМОКОД ДЛЯ АКТИВАЦИИ', 132, 718);
+
+      ctx.fillStyle = '#F6F2EA';
+      ctx.font = '700 48px ui-monospace, monospace';
+      ctx.fillText(promo, 132, 778);
+
+      // Activation URL
+      ctx.fillStyle = 'rgba(246, 242, 234, 0.62)';
+      ctx.font = '600 20px Inter, system-ui, sans-serif';
+      ctx.fillText('АКТИВАЦИЯ', 830, 718);
+
+      ctx.fillStyle = '#F6F2EA';
+      ctx.font = '600 28px Inter, system-ui, sans-serif';
+      ctx.fillText(gift.actionUrl.replace(/^https?:\/\//, ''), 830, 766);
+
+      // Footer
+      ctx.fillStyle = 'rgba(246, 242, 234, 0.62)';
+      ctx.font = '500 22px Inter, system-ui, sans-serif';
+      ctx.fillText('Действует до ' + CONFIG.validUntil + ' года · Можно использовать самому или передарить', 96, H - 84);
+
+      const link = document.createElement('a');
+      link.download = `Skillfolio_Gift_2027_${recipient.serial}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + ' ';
+        if (ctx.measureText(test).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, y);
+          line = words[i] + ' ';
+          y += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line.trim(), x, y);
+    }
+
+    /* ==========================================================================
+       ДЕЛИКАТНЫЙ БРЕНДОВЫЙ САЛЮТ (TERRACOTTA + WARM PAPER + SAGE)
+       ========================================================================== */
+    function launchSparks() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('sparkCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#C85A32', '#DF6F45', '#133C35', '#4D7C72', '#E4DDD0'];
+      const particles = Array.from({ length: 56 }, () => {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
+        const speed = 5 + Math.random() * 8;
+        return {
+          x: canvas.width * (0.3 + Math.random() * 0.4),
+          y: canvas.height * 0.55,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          size: 4 + Math.random() * 5,
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1
+        };
+      });
+
+      let frame = 0;
+      function tick() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.22;
+          p.rot += p.vrot;
+          p.alpha -= 0.013;
+          if (p.alpha > 0) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+        }
+        if (alive && frame < 110) {
+          requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>
