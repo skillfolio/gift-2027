@@ -1211,14 +1211,14 @@
           subtitle: 'Повышение квалификации с удостоверением УПК (ФИС ФРДО): ИИ-интенсивы, профориентация, карьера и мягкие навыки.',
           promo: 'ANKII2027',
           hasPromo: true,
-          actionUrl: 'https://lms.ankii.ru/r/ANKII2027?to=programs',
+          actionUrl: 'https://lms.ankii.ru/r/ANKII2027?to=online',
           actionText: 'Активировать 5 000 ₽ и выбрать курс',
           secondaryUrl: '',
           secondaryText: '',
           steps: [
-            { title: 'Нажмите «Активировать 5 000 ₽»', desc: 'Код ANKII2027 закрепится за вашим браузером автоматически на 30 дней.' },
-            { title: 'Выберите программу на ankii.ru', desc: 'Любой онлайн-курс, пакет или январский ИИ-интенсив.' },
-            { title: 'Оплатите только разницу', desc: 'На странице оплаты −5 000 ₽ спишутся сами (код можно ввести и вручную).' }
+            { title: 'Нажмите «Активировать 5 000 ₽»', desc: 'Код ANKII2027 закрепится автоматически и откроет онлайн-курсы от 3 900 ₽.' },
+            { title: 'Выберите любой курс', desc: 'Курсы до 5 000 ₽ обойдутся в 1 ₽, на остальные — минус 5 000 ₽.' },
+            { title: 'Оформите за 2 клика', desc: 'Скидка применится сама на странице оплаты (код можно ввести и вручную).' }
           ]
         },
         skillfolio: {
@@ -1323,7 +1323,7 @@
       document.getElementById('certPromo').textContent = promo;
       document.getElementById('promoBox').style.display = gift.hasPromo ? 'flex' : 'none';
       document.getElementById('certActionLink').href = key === 'ankii'
-        ? `https://lms.ankii.ru/r/${encodeURIComponent(promo)}?to=programs`
+        ? `https://lms.ankii.ru/r/${encodeURIComponent(promo)}?to=online`
         : gift.actionUrl;
       document.getElementById('certActionText').textContent = gift.actionText;
 
