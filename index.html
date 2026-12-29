@@ -14,7 +14,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" /></noscript>
 
   <style>
     /* ==========================================================================
@@ -145,8 +146,10 @@
     }
 
     .envelope-logo svg {
+      width: 136px;
       height: 30px;
-      width: auto;
+      display: block;
+      flex-shrink: 0;
     }
 
     .envelope-kicker {
@@ -267,9 +270,10 @@
     }
 
     .brand-logo svg {
+      width: 146px;
       height: 32px;
-      width: auto;
       display: block;
+      flex-shrink: 0;
     }
 
     .year-pill {
@@ -640,8 +644,10 @@
     }
 
     .cert-top svg {
+      width: 128px;
       height: 28px;
-      width: auto;
+      display: block;
+      flex-shrink: 0;
     }
 
     .cert-serial {
@@ -1174,7 +1180,7 @@
     <div class="envelope-card">
       <div class="envelope-logo" aria-label="Скиллфолио">
         <!-- Official Skillfolio 2026 Dark-BG Logo SVG -->
-        <svg viewBox="0 0 464 102" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width="146" height="32" viewBox="0 0 464 102" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g transform="translate(16.00,14.00) scale(1.12500)">
             <path d="M46 15.5H27.5C18.3873 15.5 11 22.8873 11 32C11 41.1127 18.3873 48.5 27.5 48.5H33.5" stroke="#F6F2EA" stroke-width="10.5" stroke-linecap="round"/>
             <circle cx="47.5" cy="48.5" r="6.5" fill="#DF6F45"/>
@@ -1221,7 +1227,7 @@
       <header class="topbar">
         <div class="brand-logo" aria-label="Скиллфолио">
           <!-- Official Skillfolio 2026 Light-BG Logo SVG -->
-          <svg viewBox="0 0 464 102" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="146" height="32" viewBox="0 0 464 102" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g transform="translate(16.00,14.00) scale(1.12500)">
               <path d="M46 15.5H27.5C18.3873 15.5 11 22.8873 11 32C11 41.1127 18.3873 48.5 27.5 48.5H33.5" stroke="#133C35" stroke-width="10.5" stroke-linecap="round"/>
               <circle cx="47.5" cy="48.5" r="6.5" fill="#C85A32"/>
@@ -1341,7 +1347,7 @@
 
         <div class="certificate">
           <div class="cert-top">
-            <svg viewBox="0 0 464 102" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Скиллфолио">
+            <svg width="146" height="32" viewBox="0 0 464 102" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Скиллфолио">
               <g transform="translate(16.00,14.00) scale(1.12500)">
                 <path d="M46 15.5H27.5C18.3873 15.5 11 22.8873 11 32C11 41.1127 18.3873 48.5 27.5 48.5H33.5" stroke="#F6F2EA" stroke-width="10.5" stroke-linecap="round"/>
                 <circle cx="47.5" cy="48.5" r="6.5" fill="#DF6F45"/>
