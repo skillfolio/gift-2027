@@ -1142,10 +1142,10 @@
             <h2 class="cert-title" id="certTitle">Сертификат 5 000 ₽ на любой курс АНКИИ</h2>
             <p class="cert-subtitle" id="certSubtitle"></p>
 
-            <div class="promo-box">
+            <div class="promo-box" id="promoBox">
               <div class="promo-meta">
-                <small>Ваш промокод для активации</small>
-                <div class="promo-code" id="certPromo">NEWYEAR2027</div>
+                <small id="promoBoxLabel">Ваш промокод для активации</small>
+                <div class="promo-code" id="certPromo">ANKII2027</div>
               </div>
               <button class="copy-btn" id="copyPromoBtn" type="button">
                 <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -1157,9 +1157,15 @@
             </div>
 
             <div class="cert-actions">
-              <a class="btn-primary" id="certActionLink" href="https://ankii.ru/programs" target="_blank" rel="noopener">
-                <span id="certActionText">Перейти к выбору курса</span>
+              <a class="btn-primary" id="certActionLink" href="https://lms.ankii.ru/r/ANKII2027?to=programs" target="_blank" rel="noopener">
+                <span id="certActionText">Активировать 5 000 ₽ и выбрать курс</span>
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a class="btn-secondary" id="certSecondaryLink" href="https://skillfolio.ru/youth/assessment" target="_blank" rel="noopener" style="display:none;text-decoration:none;">
+                <span id="certSecondaryText">Для подростка (13–18 лет)</span>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
@@ -1202,28 +1208,34 @@
           label: 'Именной сертификат АНКИИ · 2027',
           title: 'Сертификат 5 000 ₽ на любой курс АНКИИ',
           shortTitle: '5 000 ₽ на любой курс АНКИИ',
-          subtitle: 'Повышение квалификации с удостоверением УПК (ФИС ФРДО): ИИ в работе, профориентация, карьера и мягкие навыки.',
+          subtitle: 'Повышение квалификации с удостоверением УПК (ФИС ФРДО): ИИ-интенсивы, профориентация, карьера и мягкие навыки.',
           promo: 'ANKII2027',
-          actionUrl: 'https://ankii.ru/programs',
-          actionText: 'Выбрать программу АНКИИ',
+          hasPromo: true,
+          actionUrl: 'https://lms.ankii.ru/r/ANKII2027?to=programs',
+          actionText: 'Активировать 5 000 ₽ и выбрать курс',
+          secondaryUrl: '',
+          secondaryText: '',
           steps: [
-            { title: 'Скопируйте промокод', desc: 'Нажмите кнопку выше или сохраните именной сертификат картинкой.' },
-            { title: 'Выберите программу', desc: 'Откройте каталог программ на ankii.ru/programs — ИИ, ДПО или Soft Skills.' },
-            { title: 'Назовите код при оформлении', desc: 'Укажите ANKII2027 в заявке или в поддержке @skillfolio_support_bot — спишем 5 000 ₽.' }
+            { title: 'Нажмите «Активировать 5 000 ₽»', desc: 'Код ANKII2027 закрепится за вашим браузером автоматически на 30 дней.' },
+            { title: 'Выберите программу на ankii.ru', desc: 'Любой онлайн-курс, пакет или январский ИИ-интенсив.' },
+            { title: 'Оплатите только разницу', desc: 'На странице оплаты −5 000 ₽ спишутся сами (код можно ввести и вручную).' }
           ]
         },
         skillfolio: {
           label: 'Именной доступ Скиллфолио · 2027',
-          title: 'Полный доступ к диагностике Скиллфолио',
+          title: 'Профориентация и диагностика Скиллфолио',
           shortTitle: 'Диагностика Скиллфолио',
-          subtitle: 'Профориентация, карта компетенций и персональный отчёт по сильным сторонам — для себя, ребёнка-подростка или близкого.',
-          promo: 'SKILL2027',
-          actionUrl: 'https://skillfolio.ru/consultations#booking',
-          actionText: 'Активировать диагностику',
+          subtitle: 'ИИ-профориентация, карта сильных сторон и тесты компетенций (EQ, Big Five) — мгновенный старт онлайн для себя или подростка.',
+          promo: 'ОТКРЫТ СРАЗУ',
+          hasPromo: false,
+          actionUrl: 'https://skillfolio.ru/career',
+          actionText: 'Пройти диагностику (взрослым)',
+          secondaryUrl: 'https://skillfolio.ru/youth/assessment',
+          secondaryText: 'Для подростка (13–18 лет)',
           steps: [
-            { title: 'Скопируйте промокод', desc: 'Нажмите кнопку выше или сохраните сертификат на телефон.' },
-            { title: 'Откройте форму записи', desc: 'Перейдите на skillfolio.ru/consultations по кнопке активации.' },
-            { title: 'Укажите код в заявке', desc: 'Впишите SKILL2027 в комментарий — откроем доступ до 31 марта 2027.' }
+            { title: 'Выберите формат выше', desc: 'Для себя (карьера и сильные стороны) или для ребёнка-подростка.' },
+            { title: 'Пройдите диагностику онлайн', desc: 'Без заявок и ожидания — работает сразу в браузере с телефона или ПК.' },
+            { title: 'Получите профиль и рекомендации', desc: 'А на skillfolio.ru/tests дополнительно открыты EQ и «Большая пятёрка».' }
           ]
         }
       }
@@ -1309,8 +1321,21 @@
       document.getElementById('certTitle').textContent = gift.title;
       document.getElementById('certSubtitle').textContent = gift.subtitle;
       document.getElementById('certPromo').textContent = promo;
-      document.getElementById('certActionLink').href = gift.actionUrl;
+      document.getElementById('promoBox').style.display = gift.hasPromo ? 'flex' : 'none';
+      document.getElementById('certActionLink').href = key === 'ankii'
+        ? `https://lms.ankii.ru/r/${encodeURIComponent(promo)}?to=programs`
+        : gift.actionUrl;
       document.getElementById('certActionText').textContent = gift.actionText;
+
+      const secLink = document.getElementById('certSecondaryLink');
+      if (gift.secondaryUrl) {
+        secLink.href = gift.secondaryUrl;
+        document.getElementById('certSecondaryText').textContent = gift.secondaryText;
+        secLink.style.display = 'inline-flex';
+      } else {
+        secLink.style.display = 'none';
+      }
+
       document.getElementById('certValidText').textContent = `Действует до ${CONFIG.validUntil} года`;
 
       const recipientRow = document.getElementById('certRecipientRow');
