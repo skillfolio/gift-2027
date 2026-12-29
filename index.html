@@ -874,6 +874,231 @@
       margin-bottom: 3px;
     }
 
+    /* Course showcase (sorted cheapest first, 1 RUB at top) */
+    .courses-block {
+      display: none;
+      margin-bottom: 24px;
+    }
+
+    .courses-block.is-visible {
+      display: block;
+    }
+
+    .courses-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .courses-head h3 {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 3vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--sf-forest);
+      margin-bottom: 4px;
+    }
+
+    .courses-head p {
+      font-size: 14px;
+      color: var(--sf-muted);
+    }
+
+    .course-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .course-tab {
+      appearance: none;
+      border: 1px solid var(--sf-border);
+      background: var(--sf-paper-pure);
+      color: var(--sf-forest);
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .course-tab:hover {
+      border-color: var(--sf-forest);
+    }
+
+    .course-tab.is-active {
+      background: var(--sf-forest);
+      border-color: var(--sf-forest);
+      color: var(--sf-paper);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .course-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--sf-paper-pure);
+      border: 1px solid var(--sf-border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      transition: transform 0.22s var(--ease-out), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .course-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--sf-forest);
+      box-shadow: 0 12px 28px rgba(19, 60, 53, 0.08);
+    }
+
+    .course-item--free {
+      border-color: rgba(200, 90, 50, 0.38);
+      background: linear-gradient(180deg, #FFFDFB 0%, var(--sf-paper-pure) 100%);
+    }
+
+    .course-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .course-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(77, 124, 114, 0.12);
+      color: var(--sf-forest);
+    }
+
+    .course-item--free .course-tag {
+      background: rgba(200, 90, 50, 0.13);
+      color: var(--sf-terracotta);
+    }
+
+    .course-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--sf-forest);
+    }
+
+    .course-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--sf-border);
+    }
+
+    .course-prices {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .course-price-new {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--sf-forest);
+    }
+
+    .course-item--free .course-price-new {
+      color: var(--sf-terracotta);
+    }
+
+    .course-price-old {
+      font-size: 13px;
+      color: var(--sf-muted);
+      text-decoration: line-through;
+    }
+
+    .course-buy {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: var(--sf-forest);
+      color: var(--sf-paper);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .course-item--free .course-buy {
+      background: var(--sf-terracotta);
+    }
+
+    .course-buy:hover {
+      background: var(--sf-forest-soft);
+      transform: translateY(-1px);
+    }
+
+    .course-item--free .course-buy:hover {
+      background: var(--sf-terracotta-bright);
+    }
+
+    .courses-more {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .courses-more-btn {
+      appearance: none;
+      border: 1px solid var(--sf-forest);
+      background: transparent;
+      color: var(--sf-forest);
+      cursor: pointer;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .courses-more-btn:hover {
+      background: var(--sf-forest);
+      color: var(--sf-paper);
+    }
+
+    .courses-all-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sf-forest);
+      text-decoration: none;
+    }
+
+    .courses-all-link:hover {
+      text-decoration: underline;
+    }
+
     /* Footer */
     .footer {
       margin-top: 56px;
@@ -900,7 +1125,8 @@
 
     /* Responsive */
     @media (max-width: 780px) {
-      .gifts-grid {
+      .gifts-grid,
+      .courses-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1184,6 +1410,27 @@
           </div>
         </div>
 
+        <!-- COURSE SHOWCASE (CHEAPEST FIRST, 1 RUB AT TOP) -->
+        <div class="courses-block" id="coursesBlock">
+          <div class="courses-head">
+            <div>
+              <h3>Выберите курс — от самых доступных</h3>
+              <p>Код <b id="coursesPromoInline">ANKII2027</b> подставится на оплате автоматически</p>
+            </div>
+            <div class="course-tabs" id="courseTabs">
+              <button class="course-tab is-active" type="button" data-filter="all">Сначала за 1 ₽</button>
+              <button class="course-tab" type="button" data-filter="one">За 1 ₽ (7)</button>
+              <button class="course-tab" type="button" data-filter="under2k">До 2 000 ₽</button>
+              <button class="course-tab" type="button" data-filter="ai">ИИ-интенсивы (3)</button>
+            </div>
+          </div>
+          <div class="courses-grid" id="coursesGrid"></div>
+          <div class="courses-more">
+            <button class="courses-more-btn" id="showAllCoursesBtn" type="button">Показать все курсы (27)</button>
+            <a class="courses-all-link" id="allProgramsLink" href="https://lms.ankii.ru/r/ANKII2027?to=online" target="_blank" rel="noopener">Открыть полный каталог на ankii.ru →</a>
+          </div>
+        </div>
+
         <div class="howto-card">
           <h3>Как активировать подарок</h3>
           <ol class="howto-steps" id="howtoSteps"></ol>
@@ -1309,6 +1556,102 @@
       openEnvelope();
     }
 
+    const ANKII_COURSES = [
+      { code: 'galaktika-emociy', title: 'Галактика эмоций', price: 3900, tag: 'Детям · За 1 ₽' },
+      { code: 'yozhik', title: 'Йожик: гармоничное развитие детей 4–7 лет', price: 3900, tag: 'Детям · За 1 ₽' },
+      { code: 'fristaylik', title: 'Фристайлик', price: 3900, tag: 'Детям · За 1 ₽' },
+      { code: 'storitelling', title: 'Сторителлинг', price: 4900, tag: 'Коммуникации · За 1 ₽' },
+      { code: 'dvizhenie-vverh', title: 'Движение вверх. Четыре точки опоры', price: 4900, tag: 'EQ · За 1 ₽' },
+      { code: 'eq-deti', title: 'Эмоциональный интеллект у детей', price: 4900, tag: 'Родителям · За 1 ₽' },
+      { code: 'budte-lyubovyu', title: 'Будьте любовью', price: 4900, tag: 'Родителям · За 1 ₽' },
+      { code: 'proforientaciya', title: 'Современная профориентация', price: 5900, tag: 'Карьера' },
+      { code: 'profilaktika-vygoraniya', title: 'Антивыгорание', price: 5900, tag: 'Устойчивость' },
+      { code: 'tajm-menedzhment', title: 'Управление временем и продуктивность', price: 5900, tag: 'Продуктивность' },
+      { code: 'eq-praktikum', title: 'Практикум развития эмоционального интеллекта', price: 6900, tag: 'EQ' },
+      { code: 'effektivnye-kommunikacii', title: 'Переговоры. Аргументация. Убеждения.', price: 6900, tag: 'Коммуникации' },
+      { code: 'stressoustoychivost', title: 'Стрессоустойчивость и эмоциональная устойчивость', price: 6900, tag: 'Устойчивость' },
+      { code: 'neyromarketing', title: 'Нейромаркетинг', price: 6900, tag: 'Маркетинг' },
+      { code: 'upakovka-dlya-investorov', title: 'Как упаковать компанию для привлечения инвестиций', price: 6900, tag: 'Бизнес' },
+      { code: 'intensiv-chatgpt-claude', title: 'ИИ-интенсив: ChatGPT и Claude на максимум', price: 6990, tag: 'ИИ-интенсив · 11 янв', ai: true },
+      { code: 'intensiv-ii-pomoshchniki-agenty', title: 'ИИ-интенсив: ИИ-помощники и агенты', price: 6990, tag: 'ИИ-интенсив · 18 янв', ai: true },
+      { code: 'intensiv-vaibkoding', title: 'ИИ-интенсив: Вайбкодинг', price: 6990, tag: 'ИИ-интенсив · 25 янв', ai: true },
+      { code: 'kriticheskoe-myshlenie', title: 'Критическое мышление', price: 7900, tag: 'Мышление' },
+      { code: 'kreativnoe-myshlenie', title: 'Креативное мышление', price: 7900, tag: 'Мышление' },
+      { code: 'karernaya-navigaciya', title: 'Карьерная навигация', price: 7900, tag: 'Карьера' },
+      { code: 'eq-dlya-it', title: 'Эмоциональный интеллект для IT-специалистов', price: 7900, tag: 'EQ · IT' },
+      { code: 'publichnye-vystupleniya', title: 'Говори смело: публичные выступления', price: 8900, tag: 'Коммуникации' },
+      { code: 'lichnyy-brend', title: 'Личный бренд специалиста', price: 8900, tag: 'Личный бренд' },
+      { code: 'eq-rukovoditel', title: 'Эмоциональный интеллект как ключевой ресурс руководителя', price: 9900, tag: 'Руководителям' },
+      { code: 'osnovy-liderstva', title: 'Топ-практики развития лидерства', price: 9900, tag: 'Лидерство' },
+      { code: 'upravlenie-komandoy', title: 'Построение эффективной команды', price: 9900, tag: 'Лидерство' }
+    ];
+
+    let activeCourseFilter = 'all';
+    let showAllCourses = false;
+
+    function fmtRub(n) {
+      return n.toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function renderCourses(promo) {
+      const grid = document.getElementById('coursesGrid');
+      const moreBtn = document.getElementById('showAllCoursesBtn');
+      document.getElementById('coursesPromoInline').textContent = promo;
+      document.getElementById('allProgramsLink').href = `https://lms.ankii.ru/r/${encodeURIComponent(promo)}?to=online`;
+
+      let list = ANKII_COURSES.slice();
+      if (activeCourseFilter === 'one') list = list.filter(c => c.price <= 5000);
+      else if (activeCourseFilter === 'under2k') list = list.filter(c => Math.max(1, c.price - 5000) <= 2000);
+      else if (activeCourseFilter === 'ai') list = list.filter(c => c.ai);
+
+      const visible = (activeCourseFilter === 'all' && !showAllCourses) ? list.slice(0, 10) : list;
+
+      grid.innerHTML = visible.map(c => {
+        const finalPrice = Math.max(1, c.price - 5000);
+        const isOne = finalPrice === 1;
+        const buyUrl = `https://lms.ankii.ru/buy/${encodeURIComponent(c.code)}?promo=${encodeURIComponent(promo)}`;
+        return `
+          <div class="course-item ${isOne ? 'course-item--free' : ''}">
+            <div>
+              <div class="course-top">
+                <span class="course-tag">${escapeHtml(c.tag)}</span>
+              </div>
+              <div class="course-title">${escapeHtml(c.title)}</div>
+            </div>
+            <div class="course-bottom">
+              <div class="course-prices">
+                <span class="course-price-new">${fmtRub(finalPrice)}</span>
+                <span class="course-price-old">${fmtRub(c.price)}</span>
+              </div>
+              <a class="course-buy" href="${buyUrl}" target="_blank" rel="noopener">
+                ${isOne ? 'Забрать за 1 ₽ →' : 'Выбрать →'}
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (activeCourseFilter === 'all' && !showAllCourses && list.length > 10) {
+        moreBtn.style.display = 'inline-block';
+        moreBtn.textContent = `Показать все курсы (${list.length})`;
+      } else {
+        moreBtn.style.display = 'none';
+      }
+    }
+
+    document.getElementById('courseTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      activeCourseFilter = btn.dataset.filter;
+      document.querySelectorAll('.course-tab').forEach(b => b.classList.toggle('is-active', b === btn));
+      renderCourses(recipient.ankiiPromo);
+    });
+
+    document.getElementById('showAllCoursesBtn').addEventListener('click', () => {
+      showAllCourses = true;
+      renderCourses(recipient.ankiiPromo);
+    });
+
     function selectGift(key, withSparks = true) {
       const gift = CONFIG.gifts[key];
       if (!gift) return;
@@ -1322,10 +1665,22 @@
       document.getElementById('certSubtitle').textContent = gift.subtitle;
       document.getElementById('certPromo').textContent = promo;
       document.getElementById('promoBox').style.display = gift.hasPromo ? 'flex' : 'none';
-      document.getElementById('certActionLink').href = key === 'ankii'
-        ? `https://lms.ankii.ru/r/${encodeURIComponent(promo)}?to=online`
-        : gift.actionUrl;
-      document.getElementById('certActionText').textContent = gift.actionText;
+      const actionLink = document.getElementById('certActionLink');
+      const coursesBlock = document.getElementById('coursesBlock');
+      if (key === 'ankii') {
+        actionLink.href = '#coursesBlock';
+        actionLink.removeAttribute('target');
+        actionLink.removeAttribute('rel');
+        document.getElementById('certActionText').textContent = 'Выбрать курс (от 1 ₽)';
+        coursesBlock.classList.add('is-visible');
+        renderCourses(promo);
+      } else {
+        actionLink.href = gift.actionUrl;
+        actionLink.target = '_blank';
+        actionLink.rel = 'noopener';
+        document.getElementById('certActionText').textContent = gift.actionText;
+        coursesBlock.classList.remove('is-visible');
+      }
 
       const secLink = document.getElementById('certSecondaryLink');
       if (gift.secondaryUrl) {
